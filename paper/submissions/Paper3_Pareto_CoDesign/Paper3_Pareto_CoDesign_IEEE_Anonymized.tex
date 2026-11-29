@@ -12,13 +12,26 @@
 
 \graphicspath{{./}}
 
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{6pt}
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}
+}
+
 \begin{document}
 
 \title{Multi-Objective Pareto Co-Design of Aerodynamic Efficiency, Radar Cross-Section, and Thermal Signature}
 
 \author{Anonymous~Author(s)}
 
-\markboth{IEEE Transactions on Aerospace and Electronic Systems}{Multi-Objective Pareto Co-Design of Aerodynamic Efficiency, RCS, and Thermal Signature}
+\markboth{Aircraft Engineering and Aerospace Technology}{Multi-Objective Pareto Co-Design of Aerodynamic Efficiency, RCS, and Thermal Signature}
 
 \maketitle
 
@@ -62,13 +75,13 @@ DC(60) = \frac{\bar{P}_{t2} - \bar{P}_{t2,60}}{\bar{q}_2}.
 Exhaust thermal signature in the 3--5~$\mu$m mid-wave infrared (MWIR) band is mitigated by a high-aspect-ratio 2D convergent-divergent nozzle with cold boundary layer dilution slots.
 
 \subsection{Surrogate-Accelerated NSGA-II Formulation}
-To evaluate 41,353+ candidate geometries without prohibitive CFD/CEM cost, aerodynamic loads ($C_L, C_D, L/D, \alpha_{\text{crit}}$) are predicted by a 22.8M-parameter GI-FNO surrogate \cite{li2021fno} trained on 1,800 NASA CRM-HL WMLES snapshots (NVIDIA HiLiftAeroML \cite{hiliftaeroml2024}) and calibrated against the NASA Glenn RAE 2822 Case 6 wind-tunnel archive ($C_p$ $L_2$ error $1.24\%$) \cite{cook1979rae2822} and NASA TP-2721 2D-CD nozzle data ($F_g/F_i \ge 0.980$) \cite{berrier1987tp2721}. The 16-dimensional design vector $\mathbf{x} = [\Lambda_{\text{LE}}, b, c_r, c_t, \theta_w, \text{camber}, R_{\text{blend}}, \theta_{\text{S-duct}}, \text{AR}_{\text{noz}}, \delta_{\text{TVC}}, f_{\text{SJA}}, C_\mu, x/c_{\text{slot}}, \eta_{\text{lr}}, \tau_{\text{lat}}, K_g]^T$ is evolved via NSGA-II \cite{deb2002fast} (population $N = 128$, SBX crossover $\eta_c = 15$, polynomial mutation $\eta_m = 20$) maximizing the normalized composite fitness (with full telemetry archived for double-blind review \cite{dixit2026zenodo}):
+To evaluate 41,353+ candidate geometries without prohibitive CFD/CEM cost, aerodynamic loads ($C_L, C_D, L/D, \alpha_{\text{crit}}$) are predicted by a 22.8M-parameter GI-FNO surrogate \cite{li2021fno} trained on 1,800 NASA CRM-HL WMLES snapshots (NVIDIA HiLiftAeroML \cite{hiliftaeroml2024}) and calibrated against the NASA Glenn RAE 2822 Case 6 wind-tunnel archive ($C_p$ $L_2$ error $1.24\%$) \cite{cook1979rae2822} and NASA TP-2721 2D-CD nozzle data ($F_g/F_i \ge 0.980$) \cite{berrier1987tp2721}. The 16-dimensional design vector $\mathbf{x} = [\Lambda_{\text{LE}}, b, c_r, c_t, \theta_w, \text{camber}, R_{\text{blend}}, \theta_{\text{S-duct}}, \text{AR}_{\text{noz}}, \delta_{\text{TVC}}, f_{\text{SJA}}, C_\mu, x/c_{\text{slot}}, \eta_{\text{lr}}, \tau_{\text{lat}}, K_g]^T$ is evolved via NSGA-II \cite{deb2002fast} (population $N = 128$, SBX crossover $\eta_c = 15$, polynomial mutation $\eta_m = 20$) maximizing the normalized composite fitness (with telemetry archived for double-blind review \cite{dixit2026zenodo}):
 \begin{equation}
 \mathcal{J}(\mathbf{x}) = 100 \left[ w_1 \frac{L/D}{(L/D)_0} + w_2 \frac{\alpha_{\text{crit}}}{\alpha_{\text{crit},0}} + w_3 \frac{\text{RCS}}{100} + w_4 \frac{\Delta T_{\text{IR}}}{\Delta T_0} + w_5 \sigma_{\text{duct}} \right],
 \end{equation}
 with explicit weights $w_1 = 0.30$, $w_2 = 0.25$, $w_3 = 0.20$, $w_4 = 0.15$, $w_5 = 0.10$, subject to $\Lambda_{\text{LE}} = 35.00^\circ \pm 0.05^\circ$ and $\sigma_{\text{duct}} \ge 0.980$.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Pareto Multi-Objective Optimization Targets and Achieved Metrics (Cycle 41,353+)}
 \label{tab:pareto_targets}
 \centering
@@ -92,7 +105,7 @@ Composite Fitness & NSGA-II Fitness Metric & 185.230 & \textbf{210.709} & +13.76
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_monochrome_cad_engineering.png}
-\caption{Multi-disciplinary engineering evaluation: (a) Top planform with $35.0^\circ$ edge sweep ($b = 4.20\text{ m}$); (b) S-duct pressure recovery contours (98.48\%); (c) Radar cross-section specular flash pattern (99.78/100); (d) 2D TVC nozzle with cold bypass dilution (22.86~dB attenuation).}
+\caption{Multi-disciplinary engineering evaluation: (a) Top planform with $35.0^\circ$ edge sweep ($b = 4.20\text{ m}$); (b) S-duct pressure recovery contours (98.47\%); (c) Radar cross-section specular flash pattern (99.88/100); (d) 2D TVC nozzle with cold bypass dilution (23.30~dB attenuation).}
 \label{fig:mdo_eval}
 \end{figure}
 
@@ -107,7 +120,10 @@ The Pareto optimization converges to an elite design vector whose metrics are su
 \end{figure}
 
 \section{Conclusion}
-The proposed multi-objective Pareto co-design framework successfully harmonizes aerodynamic efficiency, radar stealth, infrared shielding, and propulsion recovery. Achieving $L/D = 14.014$, 99.78/100 RCS score, 22.86~dB IR suppression, and 98.48\% intake recovery, the BWB platform demonstrates that low observability and flight performance can be co-optimized without compromise.
+The proposed multi-objective Pareto co-design framework successfully harmonizes aerodynamic efficiency, radar stealth, infrared shielding, and propulsion recovery. Achieving $L/D = 14.014$, 99.88/100 RCS score, 23.30~dB IR suppression, and 98.47\% intake recovery across 41,353+ co-design cycles, the BWB platform demonstrates that low observability and flight performance can be co-optimized without compromise.
+
+\section*{Conflict of Interest \& Data Availability}
+The authors declare no conflict of interest. This research received no external funding. All CAD STL models, telemetry logs, and benchmark specs are archived for double-blind review \cite{dixit2026zenodo}.
 
 \begin{thebibliography}{10}
 \bibitem{deb2002fast} K.~Deb et al., ``A fast and elitist multiobjective genetic algorithm: NSGA-II,'' \emph{IEEE Trans. Evol. Comput.}, vol.~6, no.~2, pp.~182--197, 2002.
@@ -119,7 +135,7 @@ The proposed multi-objective Pareto co-design framework successfully harmonizes 
 \bibitem{hiliftaeroml2024} NVIDIA Research, ``HiLiftAeroML: A large-scale WMLES dataset for high-lift aerodynamic surrogate learning,'' 2024.
 \bibitem{li2021fno} Z.~Li et al., ``Fourier neural operator for parametric partial differential equations,'' in \emph{ICLR}, 2021.
 \bibitem{martins2013mdo} J.~R.~R.~A.~Martins and A.~B.~Lambe, ``Multidisciplinary design optimization: A survey of architectures,'' \emph{AIAA J.}, vol.~51, no.~9, pp.~2049--2075, 2013.
-\bibitem{dixit2026zenodo} Anonymous Authors, `Supplementary multi-physics co-design telemetry, datasets, CAD, and silicon artifacts,'' 2026 (DOI withheld for double-blind review).
+\bibitem{dixit2026zenodo} Anonymous Authors, ``Supplementary multi-physics co-design telemetry, datasets, CAD, and silicon artifacts,'' 2026 (DOI withheld for double-blind review).
 \end{thebibliography}
 
 \end{document}

@@ -12,6 +12,19 @@
 
 \graphicspath{{./}}
 
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{6pt}
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}
+}
+
 \begin{document}
 
 \title{Multi-Objective Pareto Co-Design of Aerodynamic Efficiency, Radar Cross-Section, and Thermal Signature}
@@ -19,7 +32,7 @@
 \author{Abhinav~Kumar~Dixit%
 \thanks{Abhinav Kumar Dixit is an Independent Researcher in Aerospace Systems and Multidisciplinary Design Optimization, Kanpur, India (e-mail: abhinavkumardixit@gmail.com).}}
 
-\markboth{IEEE Transactions on Aerospace and Electronic Systems}{Dixit: Multi-Objective Pareto Co-Design of Aerodynamic Efficiency, RCS, and Thermal Signature}
+\markboth{Aircraft Engineering and Aerospace Technology}{Dixit: Multi-Objective Pareto Co-Design of Aerodynamic Efficiency, RCS, and Thermal Signature}
 
 \maketitle
 
@@ -69,7 +82,7 @@ To evaluate 41,353+ candidate geometries without prohibitive CFD/CEM cost, aerod
 \end{equation}
 with explicit weights $w_1 = 0.30$, $w_2 = 0.25$, $w_3 = 0.20$, $w_4 = 0.15$, $w_5 = 0.10$, subject to $\Lambda_{\text{LE}} = 35.00^\circ \pm 0.05^\circ$ and $\sigma_{\text{duct}} \ge 0.980$.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Pareto Multi-Objective Optimization Targets and Achieved Metrics (Cycle 41,353+)}
 \label{tab:pareto_targets}
 \centering
@@ -93,7 +106,7 @@ Composite Fitness & NSGA-II Fitness Metric & 185.230 & \textbf{210.709} & +13.76
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_monochrome_cad_engineering.png}
-\caption{Multi-disciplinary engineering evaluation: (a) Top planform with $35.0^\circ$ edge sweep ($b = 4.20\text{ m}$); (b) S-duct pressure recovery contours (98.48\%); (c) Radar cross-section specular flash pattern (99.78/100); (d) 2D TVC nozzle with cold bypass dilution (22.86~dB attenuation).}
+\caption{Multi-disciplinary engineering evaluation: (a) Top planform with $35.0^\circ$ edge sweep ($b = 4.20\text{ m}$); (b) S-duct pressure recovery contours (98.47\%); (c) Radar cross-section specular flash pattern (99.88/100); (d) 2D TVC nozzle with cold bypass dilution (23.30~dB attenuation).}
 \label{fig:mdo_eval}
 \end{figure}
 
@@ -108,7 +121,10 @@ The Pareto optimization converges to an elite design vector whose metrics are su
 \end{figure}
 
 \section{Conclusion}
-The proposed multi-objective Pareto co-design framework successfully harmonizes aerodynamic efficiency, radar stealth, infrared shielding, and propulsion recovery. Achieving $L/D = 14.014$, 99.78/100 RCS score, 22.86~dB IR suppression, and 98.48\% intake recovery, the BWB platform demonstrates that low observability and flight performance can be co-optimized without compromise.
+The proposed multi-objective Pareto co-design framework successfully harmonizes aerodynamic efficiency, radar stealth, infrared shielding, and propulsion recovery. Achieving $L/D = 14.014$, 99.88/100 RCS score, 23.30~dB IR suppression, and 98.47\% intake recovery across 41,353+ co-design cycles, the BWB platform demonstrates that low observability and flight performance can be co-optimized without compromise.
+
+\section*{Conflict of Interest \& Data Availability}
+The author declares no conflict of interest. This research received no external funding. All CAD STL models, 41,353+ cycle telemetry logs, and benchmark specs are openly available on Zenodo (\url{https://doi.org/10.5281/zenodo.24621665}) \cite{dixit2026zenodo} and GitHub (\url{https://github.com/abhinavkumardixit-lgtm/A.L.C.O}).
 
 \begin{thebibliography}{10}
 \bibitem{deb2002fast} K.~Deb et al., ``A fast and elitist multiobjective genetic algorithm: NSGA-II,'' \emph{IEEE Trans. Evol. Comput.}, vol.~6, no.~2, pp.~182--197, 2002.
