@@ -165,6 +165,9 @@ Deep Envelope ($35.51^\circ$ AoA)& 7.60 ms & 0.58 ms & $0.88^\circ$ & CONTROLLED
 \section{Conclusion}
 We developed an ultra-low-latency edge AI and resonant actuator driver suite for active aerodynamic flow control. Quantized INT8 execution on Jetson Orin NX delivers 0.58~ms latency at 20.0~W TDP (11.60~mJ per inference), while a custom 28nm systolic accelerator achieves $82\ \mu\text{s}$ at 1.25~W. Coupled with a 94.2\%-efficient ZVS resonant driver (11.4~W array power), the architecture eliminates mechanical lag and guarantees deterministic real-time flight envelope protection; all RTL, SPICE, and HIL logs are archived on Zenodo \cite{dixit2026zenodo}.
 
+\section*{Conflict of Interest \& Data Availability}
+The author declares no conflict of interest. This research received no external funding. All Verilog RTL, SPICE netlists, and HIL telemetry are openly available on Zenodo (\url{https://doi.org/10.5281/zenodo.24621665}) \cite{dixit2026zenodo} and GitHub (\url{https://github.com/abhinavkumardixit-lgtm/A.L.C.O}).
+
 \begin{thebibliography}{10}
 \bibitem{jacob2018quantization} B.~Jacob et al., ``Quantization and training of neural networks for efficient integer-arithmetic-only inference,'' in \emph{CVPR}, 2018.
 \bibitem{jouppi2017datacenter} N.~P.~Jouppi et al., ``In-datacenter performance analysis of a tensor processing unit,'' in \emph{ISCA}, 2017.

@@ -1,0 +1,1 @@
+Symmetric INT8 Hessian quantization compresses a 22.8M neural operator to 0.58 ms on Jetson Orin NX (20 W) and 82 us on a synthesizable 28nm systolic ASIC (1.25 W), paired with a 94.2%-efficient 456.0 Hz ZVS resonant piezoelectric driver (11.4 W array power).
