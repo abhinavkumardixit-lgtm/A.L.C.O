@@ -1,0 +1,1 @@
+Closed-loop Super-Twisting Sliding Mode Control drives an 8-actuator 456.0 Hz piezoelectric synthetic jet array (11.4 W nominal) at 0.58 ms edge latency. Under FAA -8.5 m/s microbursts, the controller cuts peak vertical load factor by 78.0% and extends dynamic stall angle by +7.28 deg to 35.51 deg.
