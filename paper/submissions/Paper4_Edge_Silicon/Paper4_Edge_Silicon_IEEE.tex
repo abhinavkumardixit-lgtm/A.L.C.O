@@ -12,6 +12,20 @@
 
 \graphicspath{{./}}
 
+% Clean typography & breathing room for tables, figures, and equations
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{6pt}
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}
+}
+
 \begin{document}
 
 \title{Sub-Millisecond Quantized (INT8) Edge Inference and Resonant Piezoelectric Driver for Real-Time Fluid-Structure Control}
@@ -40,7 +54,7 @@ Executing scientific neural operators at this cadence poses two severe hardware 
     \item \textbf{Actuation Bottleneck}: Synthetic jet actuators utilize piezoelectric ceramic diaphragms with high capacitive loads ($C \approx 45\text{ nF}$). Naive hard-switching at 200~V and 456.0~Hz generates substantial reactive power dissipation.
 \end{enumerate}
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Edge Inference Profiling and Energy Consumption Across Hardware Platforms}
 \label{tab:hardware_comp}
 \centering
@@ -71,7 +85,7 @@ The perturbation in loss $\Delta \mathcal{L}$ under quantization error $\Delta \
 \end{equation}
 where $\mathbf{H} = \nabla^2 \mathcal{L}$ is the layer-wise Hessian matrix. As shown in Table~\ref{tab:hessian}, the spectral radius $\lambda_{\max}(\mathbf{H})$ decays rapidly in higher Fourier modes, bounding the overall accuracy loss below 0.08\%.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Layer-Wise Hessian Eigenspectrum and Quantization Degradation}
 \label{tab:hessian}
 \centering
@@ -110,7 +124,7 @@ L = \frac{1}{\omega_0^2 C_{\text{tot}}} = \frac{1}{(2\pi \cdot 456.0)^2 \cdot (3
 \end{equation}
 The resonant tank recycles 94.2\% of the reactive charge during each half-cycle. As detailed in Table~\ref{tab:driver_perf} (verified via SPICE transient simulation and HIL bench profiling), total array power draw including acoustic output and converter overhead is contained to 11.4~W nominal continuous power (14.8~W peak burst power during full-stroke dynamic stall recovery).
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Resonant Piezoelectric Driver Electrical Performance}
 \label{tab:driver_perf}
 \centering
@@ -142,7 +156,7 @@ Overcurrent Trip Threshold  & $< 50$ & \textbf{38 ns} & GaN Fast Trip \\
 \section{Hardware-in-the-Loop Aeroelastic Validation}
 The complete system was evaluated on a real-time Hardware-in-the-Loop (HIL) testbed. Table~\ref{tab:hil_val} demonstrates closed-loop tracking stability across flight conditions. The INT8 policy on Orin NX guarantees bounded execution within 0.58~ms, fully meeting real-time timing deadlines without preemption jitter.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Hardware-in-the-Loop Closed-Loop Real-Time Profiling}
 \label{tab:hil_val}
 \centering
