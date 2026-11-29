@@ -7,9 +7,10 @@
 ---
 
 ## 1. Where to Submit (All \$0 Subscription / Open-Tooling Options)
-- **Primary IEEE**: **IEEE Transactions on Evolutionary Computation (IEEE TEVC)** via `https://ieee.atyponrex.com/journal/tevc-ieee` *(already set in `\markboth`, \$0 Subscription)*.
-- **Fastest / Highest-Acceptance Elsevier**: **Elsevier *SoftwareX*** (`https://www.editorialmanager.com/softx/`) or **Elsevier *Engineering Applications of Artificial Intelligence*** (`https://www.editorialmanager.com/eaai/`, \$0 Subscription).
-- **Springer Alternative**: **Automated Software Engineering** or **Genetic Programming and Evolvable Machines** (\$0 Subscription).
+- **Selected Venue**: **Elsevier — *Engineering Applications of Artificial Intelligence (EAAI)*** via `https://www.editorialmanager.com/eaai/` *(choose **Subscription** publishing for \$0 APC)*.
+  - Upload the **Overleaf-compiled `.pdf`** (or `Paper5_Continuous_Validation_Drift_Benchmarking.pdf`) under `Manuscript`.
+  - Upload `highlights.pdf`, `fig_11benchmarks_crossval.png` (Graphical Abstract), `Paper5_Continuous_Benchmarking_Overleaf.zip` (`LaTeX Source`), and `cover_letter.pdf`.
+- **Backup IEEE**: **IEEE TEVC** (`https://ieee.atyponrex.com/journal/tevc-ieee`).
 
 ---
 
