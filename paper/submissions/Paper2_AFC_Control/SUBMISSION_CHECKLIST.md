@@ -7,9 +7,8 @@
 ---
 
 ## 1. Where to Submit
-- **Fastest IEEE (15.1 Weeks, Hybrid / \$0 Subscription)**: **IEEE Control Systems Letters (IEEE L-CSS)** via [IEEE Author Portal](https://ieee.atyponrex.com/journal/lcss-ieee) *(strict 6-page limit — Paper 2 fits cleanly!)*.
-- **Flagship IEEE**: **IEEE Transactions on Control Systems Technology (IEEE TCST)** via [IEEE Author Portal](https://ieee.atyponrex.com/journal/tcst-ieee) *(already set in `\markboth`)*.
-- **Springer Alternative**: **CEAS Aeronautical Journal** (Subscription = \$0 APC).
+- **Selected Venue**: **CEAS Aeronautical Journal (Springer Nature)** via [springer.com/journal/13272](https://www.springer.com/journal/13272) *(click **Submit manuscript**, choose **Subscription** publishing for \$0 APC)*.
+- **Backup IEEE**: **IEEE Control Systems Letters (IEEE L-CSS)** or **IEEE TCST**.
 
 ---
 
