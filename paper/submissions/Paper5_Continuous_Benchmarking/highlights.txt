@@ -1,0 +1,5 @@
+- Non-regression gating across 11 aerospace benchmarks takes 1.78 s (<0.4% overhead).
+- Fisher-regularized EWC eliminates catastrophic forgetting (<= 2.1% drift).
+- Validated across 41,353+ live evolutionary co-design cycles (40.63 h, Fitness 210.7).
+- Shewhart 3-sigma SPC bounds Population Stability Index <= 0.041 (below 0.05 limit).
+- All telemetry and 11-benchmark metadata are archived on Zenodo (24621665).

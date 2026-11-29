@@ -12,6 +12,19 @@
 
 \graphicspath{{../}}
 
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{6pt}
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}
+}
+
 \begin{document}
 
 \title{Automated Multi-Dataset Continuous Validation and Drift-Aware Benchmarking for Multi-Physics Co-Design}
@@ -46,7 +59,7 @@ To overcome this fundamental challenge in computational engineering, we introduc
 \section{The 11-Dataset Multi-Physics Benchmark Corpus}
 The validation corpus integrates 11 physical datasets spanning canonical experimental archives (NASA RAE 2822 \cite{cook1979rae2822}, NASA TP-2721 \cite{berrier1987tp2721}, NASA Langley SJA \cite{cattafesta2004sja}, NLR AFLoNext \cite{nlr2016aflonext}, EUCASS \cite{eucass2017microjet}) and high-fidelity Large Eddy Simulations (NVIDIA HiLiftAeroML \cite{hiliftaeroml2024}) alongside our continuous telemetry \cite{dixit2025continuous}, as detailed in Table~\ref{tab:benchmarks}.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Master Multi-Physics Benchmark Corpus Across 11 Authoritative Datasets}
 \label{tab:benchmarks}
 \centering
@@ -109,7 +122,7 @@ As shown in Fig.~\ref{fig:ewc}, the Fisher eigenvalue spectrum exhibits a power-
 
 Table~\ref{tab:ewc_ablation} compares validation strategies across sequential dataset additions.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Ablation of Continual Learning Strategies Across Sequential Datasets}
 \label{tab:ewc_ablation}
 \centering
@@ -148,6 +161,9 @@ Across all continuous validation intervals, $\text{PSI}$ remains bounded between
 
 \section{Conclusion}
 The automated continuous validation framework guarantees reproducible, drift-free evolutionary multi-physics optimization. By coupling non-regression gating with Fisher-regularized EWC, the pipeline ensures that co-design gains ($L/D = 14.014$, 78.0\% gust alleviation, 99.78/100 RCS stealth) are achieved without domain collapse or catastrophic forgetting.
+
+\section*{Conflict of Interest \& Data Availability}
+The author declares no conflict of interest. This research received no external funding. All 41,353+ cycle telemetry logs, 11-benchmark evaluation metadata, and validation scripts are openly available on Zenodo (\url{https://doi.org/10.5281/zenodo.24621665}), Hugging Face (\url{https://huggingface.co/spaces/Abhi-nav-0007/Train_A_Rocket}), and GitHub (\url{https://github.com/abhinavkumardixit-lgtm/A.L.C.O}) \cite{dixit2025continuous}.
 
 \begin{thebibliography}{10}
 \bibitem{kirkpatrick2017overcoming} J.~Kirkpatrick et al., ``Overcoming catastrophic forgetting in neural networks,'' \emph{Proc. Natl. Acad. Sci.}, vol.~114, no.~13, pp.~3521--3526, 2017.

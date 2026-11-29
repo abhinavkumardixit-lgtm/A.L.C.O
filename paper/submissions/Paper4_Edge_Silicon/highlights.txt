@@ -1,0 +1,5 @@
+- Hessian-guided INT8 quantization achieves 0.58 ms latency on Orin NX (<0.08% loss).
+- Synthesizable 28nm systolic ASIC executes the control policy in 82 us at 1.25 W TDP.
+- Class-D ZVS resonant driver (0.338 H tank) hits 94.2% efficiency at 456.0 Hz.
+- Eight-slot piezoelectric array dissipation is held to 11.4 W nominal (14.8 W peak).
+- HIL validation confirms deterministic WCET across deep dynamic stall (35.51 deg AoA).

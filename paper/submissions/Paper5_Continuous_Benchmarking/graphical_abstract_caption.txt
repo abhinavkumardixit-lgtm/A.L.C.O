@@ -1,0 +1,1 @@
+Drift-aware continuous validation couples automated non-regression gating (epsilon <= 0.005) and Fisher-regularized Elastic Weight Consolidation across 11 aerospace benchmarks over 41,353+ co-design cycles (40.63 h, Fitness 210.709), bounding Population Stability Index below 0.041 with zero catastrophic forgetting.
