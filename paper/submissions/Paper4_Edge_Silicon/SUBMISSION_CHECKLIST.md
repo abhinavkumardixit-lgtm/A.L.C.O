@@ -7,9 +7,10 @@
 ---
 
 ## 1. Where to Submit (All \$0 Subscription Options)
-- **Primary IEEE**: **IEEE Transactions on Very Large Scale Integration (VLSI) Systems (IEEE TVLSI)** via `https://ieee.atyponrex.com/journal/tvlsi-ieee` *(already set in `\markboth`)*.
-- **Fast / High-Acceptance Elsevier**: **Integration, the VLSI Journal** via `https://www.editorialmanager.com/vlsi/`.
-- **Springer Alternative**: **Journal of Signal Processing Systems** or **Analog Integrated Circuits and Signal Processing**.
+- **Selected Venue**: **Elsevier — *Integration* (`Integration, the VLSI Journal`)** via `https://www.editorialmanager.com/vlsi/` *(choose **Subscription** publishing for \$0 APC)*.
+  - Upload the **Overleaf-compiled `.pdf`** under `Manuscript`.
+  - Under `Optional / Supplementary`, select `LaTeX Source` / `Cover Letter` to upload `Paper4_Edge_Silicon_Overleaf.zip` and `cover_letter.pdf`.
+- **Backup IEEE**: **IEEE TVLSI** (`https://ieee.atyponrex.com/journal/tvlsi-ieee`).
 
 ---
 
