@@ -1,5 +1,4 @@
 \documentclass[journal,10pt,twocolumn]{IEEEtran}
-\usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
 \usepackage{graphicx}
@@ -36,7 +35,13 @@
 \maketitle
 
 \begin{abstract}
-Next-generation survivable autonomous flight vehicles demand the simultaneous optimization of strongly conflicting physical domains: transonic aerodynamic efficiency ($L/D$), low-observability radar cross-section (RCS), infrared (IR) thermal signature suppression, and high-recovery embedded propulsion integration. Geometric tailoring that maximizes aerodynamic performance typically compromises planform radar edge alignment and increases exhaust cavity observability. In this paper, we formulate a physics-grounded multidisciplinary design optimization (MDO) framework employing a Geometry-Informed Fourier Neural Operator (GI-FNO) surrogate (validated against NASA RAE 2822 Case 6 at 1.24\% $C_p$ error and 1,800 NVIDIA HiLiftAeroML WMLES snapshots) coupled with NSGA-II across 41,353+ continuous co-design cycles (40.63~h). The baseline geometry is an autonomous Blended Wing Body (BWB) airframe ($b = 4.20\text{ m}$ wingspan, aspect ratio 5.82, 46.24~kg MTOW with 24.0~kg modular payload bay). Through a 35.00$^\circ$ edge-alignment lock and serpentine dorsal S-duct intake shielding, the Pareto-optimal configuration achieves a composite fitness of 210.709 (+13.76\% gain over the 185.230 baseline). Aerodynamic efficiency is boosted by +31.21\% (cruise $L/D$ improving from 10.680 to 14.014), while planform RCS stealth index reaches 99.88/100 (concentrating X-band reflections into narrow specular flash spikes), plume infrared thermal attenuation reaches 23.30~dB, and serpentine S-duct total pressure recovery achieves 98.47\% ($DC(60) = 0.048$). Executed on embedded avionics with 0.54~ms decision latency, the framework proves that multi-physics trade-offs can be resolved without compromising survivability.
+\textbf{Purpose:} Next-generation autonomous Blended Wing Body (BWB) aircraft face conflicting design requirements between aerodynamic efficiency ($L/D$), low-observability radar cross-section (RCS), infrared (IR) plume suppression, and embedded intake pressure recovery. This paper aims to resolve these multi-physics trade-offs simultaneously without compromising survivability or real-time flight control latency.
+
+\textbf{Design/methodology/approach:} We couple a Geometry-Informed Fourier Neural Operator (GI-FNO) aerodynamic surrogate---validated against NASA RAE 2822 Case 6 (1.24\% $C_p$ error) and 1,800 NVIDIA HiLiftAeroML WMLES snapshots---with NSGA-II across 41,353+ continuous co-design cycles (40.63~h). A 16-variable BWB airframe ($b = 4.20\text{ m}$ wingspan, 46.24~kg MTOW, 24.0~kg payload bay) is evolved under a $35.00^\circ$ edge-alignment lock, Physical Optics RCS modeling, serpentine S-duct aerodynamics, and 2D-CD nozzle IR dilution.
+
+\textbf{Findings:} The Pareto-optimal configuration increases composite fitness from 185.230 to 210.709 (+13.76\%). Cruise $L/D$ improves by +31.21\% (10.680 to 14.014), X-band planform RCS stealth index reaches 99.88/100, MWIR plume attenuation reaches 23.30~dB, and dorsal S-duct total pressure recovery achieves 98.47\% ($DC(60) = 0.048$) with 0.54~ms embedded decision latency.
+
+\textbf{Originality:} This work demonstrates that neural-operator-accelerated multi-objective Pareto optimization across 41,353+ live cycles can concurrently co-optimize aerodynamics, X-band RCS, IR signature, and S-duct propulsion recovery on a sub-millisecond embedded avionics stack.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -46,7 +51,7 @@ Multidisciplinary design optimization, Pareto frontier, radar cross-section, phy
 \section{Introduction}
 \IEEEPARstart{T}{he} design of modern unmanned combat air vehicles (UCAVs) is dominated by trade-offs between aerodynamic performance and low observability. High lift-to-drag ratios require high aspect ratio wings, rounded leading edges, and smooth airfoil cambers. Conversely, radar stealth requires faceted geometries, planform edge-alignment locks, and sharp leading edges to reflect incident electromagnetic waves away from monostatic threat radars. Furthermore, infrared suppression requires shielding high-temperature turbine exhaust components through serpentine ducts, introducing internal aerodynamic pressure losses.
 
-Resolving these contradictory objectives requires multi-objective Pareto optimization \cite{deb2002fast,martins2013mdo} that models aerodynamic, electromagnetic \cite{knott2006radar}, propulsion \cite{seddon1999intake}, and thermal \cite{mahulikar2007infrared} disciplines concurrently.
+Resolving these contradictory objectives requires multi-objective Pareto optimization (Deb et al., 2002; Martins and Lambe, 2013) that models aerodynamic, electromagnetic (Knott, 2006), propulsion (Seddon and Goldsmith, 1999), and thermal (Mahulikar et al., 2007) disciplines concurrently.
 
 \begin{figure}[t]
 \centering
@@ -56,7 +61,7 @@ Resolving these contradictory objectives requires multi-objective Pareto optimiz
 \end{figure}
 
 \section{Vehicle Parametrization \& Disciplines}
-The vehicle baseline is a 4.20~m wingspan BWB airframe. Leading and trailing edges are locked to a continuous $35.00^\circ$ sweep angle. 
+The vehicle baseline is a 4.20~m wingspan BWB airframe. Leading and trailing edges are locked to a continuous $35.00^\circ$ sweep angle.
 
 \subsection{Electromagnetic Radar Cross-Section}
 Monostatic RCS is modeled via Physical Optics (PO) augmented by the Method of Equivalent Currents (MEC):
@@ -75,7 +80,7 @@ DC(60) = \frac{\bar{P}_{t2} - \bar{P}_{t2,60}}{\bar{q}_2}.
 Exhaust thermal signature in the 3--5~$\mu$m mid-wave infrared (MWIR) band is mitigated by a high-aspect-ratio 2D convergent-divergent nozzle with cold boundary layer dilution slots.
 
 \subsection{Surrogate-Accelerated NSGA-II Formulation}
-To evaluate 41,353+ candidate geometries without prohibitive CFD/CEM cost, aerodynamic loads ($C_L, C_D, L/D, \alpha_{\text{crit}}$) are predicted by a 22.8M-parameter GI-FNO surrogate \cite{li2021fno} trained on 1,800 NASA CRM-HL WMLES snapshots (NVIDIA HiLiftAeroML \cite{hiliftaeroml2024}) and calibrated against the NASA Glenn RAE 2822 Case 6 wind-tunnel archive ($C_p$ $L_2$ error $1.24\%$) \cite{cook1979rae2822} and NASA TP-2721 2D-CD nozzle data ($F_g/F_i \ge 0.980$) \cite{berrier1987tp2721}. The 16-dimensional design vector $\mathbf{x} = [\Lambda_{\text{LE}}, b, c_r, c_t, \theta_w, \text{camber}, R_{\text{blend}}, \theta_{\text{S-duct}}, \text{AR}_{\text{noz}}, \delta_{\text{TVC}}, f_{\text{SJA}}, C_\mu, x/c_{\text{slot}}, \eta_{\text{lr}}, \tau_{\text{lat}}, K_g]^T$ is evolved via NSGA-II \cite{deb2002fast} (population $N = 128$, SBX crossover $\eta_c = 15$, polynomial mutation $\eta_m = 20$) maximizing the normalized composite fitness (with telemetry archived for double-blind review \cite{dixit2026zenodo}):
+To evaluate 41,353+ candidate geometries without prohibitive CFD/CEM cost, aerodynamic loads ($C_L, C_D, L/D, \alpha_{\text{crit}}$) are predicted by a 22.8M-parameter GI-FNO surrogate (Li et al., 2021) trained on 1,800 NASA CRM-HL WMLES snapshots (NVIDIA Research, 2024) and calibrated against the NASA Glenn RAE 2822 Case 6 wind-tunnel archive ($C_p$ $L_2$ error $1.24\%$) (Cook et al., 1979) and NASA TP-2721 2D-CD nozzle data ($F_g/F_i \ge 0.980$) (Berrier and Capone, 1987). The 16-dimensional design vector $\mathbf{x} = [\Lambda_{\text{LE}}, b, c_r, c_t, \theta_w, \text{camber}, R_{\text{blend}}, \theta_{\text{S-duct}}, \text{AR}_{\text{noz}}, \delta_{\text{TVC}}, f_{\text{SJA}}, C_\mu, x/c_{\text{slot}}, \eta_{\text{lr}}, \tau_{\text{lat}}, K_g]^T$ is evolved via NSGA-II (Deb et al., 2002) (population $N = 128$, SBX crossover $\eta_c = 15$, polynomial mutation $\eta_m = 20$) maximizing the normalized composite fitness (with full telemetry archived for double-blind review; Anonymous Authors, 2026):
 \begin{equation}
 \mathcal{J}(\mathbf{x}) = 100 \left[ w_1 \frac{L/D}{(L/D)_0} + w_2 \frac{\alpha_{\text{crit}}}{\alpha_{\text{crit},0}} + w_3 \frac{\text{RCS}}{100} + w_4 \frac{\Delta T_{\text{IR}}}{\Delta T_0} + w_5 \sigma_{\text{duct}} \right],
 \end{equation}
@@ -110,32 +115,43 @@ Composite Fitness & NSGA-II Fitness Metric & 185.230 & \textbf{210.709} & +13.76
 \end{figure}
 
 \section{Optimization Results \& Hardware Verification}
-The Pareto optimization converges to an elite design vector whose metrics are summarized in Table~\ref{tab:pareto_targets}. Real-time trajectory and flow control policies run on an NVIDIA Jetson Orin NX edge companion computer with a deterministic 0.58~ms decision latency, satisfying flight bandwidth constraints.
+The Pareto optimization converges to an elite design vector whose metrics are summarized in Table~\ref{tab:pareto_targets}. Real-time trajectory and flow control policies run on an NVIDIA Jetson Orin NX edge companion computer with a deterministic 0.54~ms decision latency, satisfying flight bandwidth constraints.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_monochrome_components_board.png}
-\caption{Integrated avionics and hardware stack: Primary flight controller (Dual STM32H753), AI companion computer (Jetson Orin NX, 0.58~ms policy latency), synthesizable 28nm ASIC core (0.082~ms), and PZT resonant actuator array.}
+\caption{Integrated avionics and hardware stack: Primary flight controller (Dual STM32H753), AI companion computer (Jetson Orin NX, 0.54~ms policy latency), synthesizable 28nm ASIC core (0.082~ms), and PZT resonant actuator array.}
 \label{fig:board}
 \end{figure}
 
 \section{Conclusion}
 The proposed multi-objective Pareto co-design framework successfully harmonizes aerodynamic efficiency, radar stealth, infrared shielding, and propulsion recovery. Achieving $L/D = 14.014$, 99.88/100 RCS score, 23.30~dB IR suppression, and 98.47\% intake recovery across 41,353+ co-design cycles, the BWB platform demonstrates that low observability and flight performance can be co-optimized without compromise.
 
-\section*{Conflict of Interest \& Data Availability}
-The authors declare no conflict of interest. This research received no external funding. All CAD STL models, telemetry logs, and benchmark specs are archived for double-blind review \cite{dixit2026zenodo}.
+\section*{References}
+\begin{flushleft}
+\footnotesize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
 
-\begin{thebibliography}{10}
-\bibitem{deb2002fast} K.~Deb et al., ``A fast and elitist multiobjective genetic algorithm: NSGA-II,'' \emph{IEEE Trans. Evol. Comput.}, vol.~6, no.~2, pp.~182--197, 2002.
-\bibitem{knott2006radar} E.~F.~Knott, \emph{Radar Cross Section}, 2nd ed., SciTech Publishing, 2006.
-\bibitem{seddon1999intake} J.~Seddon and E.~L.~Goldsmith, \emph{Intake Aerodynamics}, AIAA Education Series, 1999.
-\bibitem{mahulikar2007infrared} S.~P.~Mahulikar et al., ``Infrared signature studies of aerospace vehicles,'' \emph{Prog. Aerosp. Sci.}, vol.~43, pp.~218--245, 2007.
-\bibitem{berrier1987tp2721} B.~L.~Berrier and F.~J.~Capone, ``Static internal performance of single-expansion-ramp and 2D-CD nozzles with thrust vectoring,'' NASA TP-2721, 1987.
-\bibitem{cook1979rae2822} P.~H.~Cook, M.~A.~McDonald, and M.~C.~P.~Firmin, ``Aerofoil RAE 2822 - Pressure distributions, and boundary layer and wake measurements,'' AGARD Report AR 138, 1979.
-\bibitem{hiliftaeroml2024} NVIDIA Research, ``HiLiftAeroML: A large-scale WMLES dataset for high-lift aerodynamic surrogate learning,'' 2024.
-\bibitem{li2021fno} Z.~Li et al., ``Fourier neural operator for parametric partial differential equations,'' in \emph{ICLR}, 2021.
-\bibitem{martins2013mdo} J.~R.~R.~A.~Martins and A.~B.~Lambe, ``Multidisciplinary design optimization: A survey of architectures,'' \emph{AIAA J.}, vol.~51, no.~9, pp.~2049--2075, 2013.
-\bibitem{dixit2026zenodo} Anonymous Authors, ``Supplementary multi-physics co-design telemetry, datasets, CAD, and silicon artifacts,'' 2026 (DOI withheld for double-blind review).
-\end{thebibliography}
+Anonymous Authors (2026), ``Supplementary multi-physics co-design telemetry, aerodynamic datasets, CAD, and silicon artifacts'', (DOI withheld for double-blind review).
+
+Berrier, B.L. and Capone, F.J. (1987), ``Static internal performance of single-expansion-ramp and 2D-CD nozzles with thrust vectoring'', NASA Technical Paper 2721.
+
+Cook, P.H., McDonald, M.A. and Firmin, M.C.P. (1979), ``Aerofoil RAE 2822 --- Pressure distributions, and boundary layer and wake measurements'', AGARD Report AR 138.
+
+Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T. (2002), ``A fast and elitist multiobjective genetic algorithm: NSGA-II'', \emph{IEEE Transactions on Evolutionary Computation}, Vol. 6 No. 2, pp. 182--197.
+
+Knott, E.F. (2006), \emph{Radar Cross Section}, 2nd ed., SciTech Publishing, Raleigh, NC.
+
+Li, Z., Kovachki, N., Azizzadenesheli, K., Liu, B., Bhattacharya, K., Stuart, A. and Anandkumar, A. (2021), ``Fourier neural operator for parametric partial differential equations'', in \emph{International Conference on Learning Representations (ICLR)}.
+
+Mahulikar, S.P., Sonawane, H.R. and Rao, G.A. (2007), ``Infrared signature studies of aerospace vehicles'', \emph{Progress in Aerospace Sciences}, Vol. 43 Nos 7--8, pp. 218--245.
+
+Martins, J.R.R.A. and Lambe, A.B. (2013), ``Multidisciplinary design optimization: a survey of architectures'', \emph{AIAA Journal}, Vol. 51 No. 9, pp. 2049--2075.
+
+NVIDIA Research (2024), ``HiLiftAeroML: a large-scale WMLES dataset for high-lift aerodynamic surrogate learning'', Technical Report.
+
+Seddon, J. and Goldsmith, E.L. (1999), \emph{Intake Aerodynamics}, 2nd ed., AIAA Education Series, Reston, VA.
+\end{flushleft}
 
 \end{document}
