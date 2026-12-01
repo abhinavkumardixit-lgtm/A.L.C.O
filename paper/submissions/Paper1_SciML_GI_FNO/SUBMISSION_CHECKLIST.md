@@ -5,9 +5,9 @@
 
 ---
 
-## 1. Where to Submit
-- **Primary**: **IEEE Journal on Multiscale and Multiphysics Computational Techniques (IEEE JMMCT)** via [IEEE Author Portal](https://mc.manuscriptcentral.com/jmmct-ieee) *(16-week turnaround, Hybrid / \$0 Subscription option)*.
-- **Alternative**: **IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS)** via [IEEE Author Portal](https://ieee.atyponrex.com/journal/tnnls-ieee).
+## 1. Where to Submit (Fastest Free Option)
+- **Selected Venue**: **Springer — *Neural Computing and Applications*** via [springer.com/journal/521](https://www.springer.com/journal/521) *(click **Submit manuscript**, choose **Subscription** publishing for \$0 APC; ~8–16 weeks typical first decision)*.
+- **Backup**: **Elsevier — *Aerospace Science and Technology*** (`https://www.editorialmanager.com/aescte/`, \$0 Subscription).
 
 ---
 

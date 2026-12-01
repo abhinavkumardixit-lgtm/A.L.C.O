@@ -12,6 +12,19 @@
 
 \graphicspath{{./}}
 
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{6pt}
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}
+}
+
 \begin{document}
 
 \title{Multi-Regime Neural Operator Surrogates for High-Lift and Separated Aerodynamic Flows}
@@ -19,7 +32,7 @@
 \author{Abhinav~Kumar~Dixit%
 \thanks{Abhinav Kumar Dixit is an Independent Researcher in Aerospace Systems and Scientific Machine Learning, Kanpur, India (e-mail: abhinavkumardixit@gmail.com).}}
 
-\markboth{IEEE Journal on Multiscale and Multiphysics Computational Techniques}{Dixit: Multi-Regime Neural Operator Surrogates for Aerodynamic Flows}
+\markboth{Neural Computing and Applications (Springer)}{Dixit: Multi-Regime Neural Operator Surrogates for Aerodynamic Flows}
 
 \maketitle
 
@@ -82,7 +95,7 @@ We set $k_{\max} = 32$ and channel width $d_v = 64$, yielding 22.8M trainable pa
 \subsection{NASA RAE 2822 Transonic Shock Benchmark}
 We first evaluate GI-FNO on canonical transonic shock-boundary layer interaction using the AGARD AR 138 experimental dataset \cite{agard138,slater2004} (Case 6: $M_\infty = 0.729$, $\alpha = 2.31^\circ$, $Re = 6.50 \times 10^6$). As summarized in Table~\ref{tab:rae2822}, GI-FNO resolves the normal shock at $x/c = 0.554$ without numerical dispersion, achieving a relative $L_2$ surface $C_p$ error of 1.24\% and $C_L$ error of 0.88\%.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Aerodynamic Error Comparison on NASA RAE 2822 Case 6 ($M=0.729, \alpha=2.31^\circ, Re=6.5 \times 10^6$)}
 \label{tab:rae2822}
 \centering
@@ -103,7 +116,7 @@ Standard FNO-2D      & 3.40\% & 4.15\% & 0.562 & 7.6 ms (GPU) \\
 
 Table~\ref{tab:bl_profile} provides boundary layer displacement thickness ($\delta^*$), momentum thickness ($\theta$), and skin friction ($c_f$) across chordwise stations on RAE 2822 Case 6.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Boundary Layer Profile Comparison Across Chordwise Stations on RAE 2822 Case 6}
 \label{tab:bl_profile}
 \centering
@@ -132,7 +145,7 @@ Station ($x/c$) & Exp $\delta^*$ (mm) & GI-FNO $\delta^*$ & Exp $\theta$ (mm) & 
 \subsection{NVIDIA HiLiftAeroML 3D Multi-Element Corpus}
 On the NVIDIA HiLiftAeroML benchmark \cite{hiliftaeroml} comprising 1,800 WMLES Navier-Stokes runs across 180 multi-element CRM-HL configurations, GI-FNO was tested on 18 strictly held-out test geometries. As shown in Table~\ref{tab:hilift}, GI-FNO achieves a mean $C_L$ relative error of 11.61\% and $C_D$ error of 20.17\%, outperforming industrial RANS closures by 37.2\% as well as PointNet++ \cite{qi2017pointnetpp} and MeshGraphNet \cite{pfaff2021mesh}.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Evaluation on Held-Out HiLiftAeroML Benchmark (18 Geometries)}
 \label{tab:hilift}
 \centering
@@ -154,7 +167,7 @@ Standard FNO-3D      & 14.20\% & 24.10\% & 9.80\%  & 21.4M \\
 
 Table~\ref{tab:slot_flux} details slot velocity ratios and mass flux recovery across multi-element components.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Multi-Element Slot Velocity Ratios and Mass Flux Recovery on NASA CRM-HL}
 \label{tab:slot_flux}
 \centering
@@ -183,7 +196,7 @@ Trailing Flap 2 (Main) & 0.024 & 1.62 & 1.60 & 1.24\% \\
 \subsection{Out-of-Distribution (OOD) Extrapolation \& Edge Profiling}
 When extrapolated beyond the nominal training envelope ($\alpha \in [22.5^\circ, 35.51^\circ]$) and across unseen slat/flap gap ratios, the Riemannian curvature invariant $\Delta_{\mathcal{M}}$ constrains unphysical pressure oscillations, bounding $C_L$ drift within $3.2\%$ under deep dynamic stall. To enable deterministic closed-loop flight envelope protection, the 22.8M-parameter GI-FNO (7.60~ms FP32 on RTX 4090; 2.40~ms FP16 on AGX Orin) is distilled into a symmetric INT8 0.42M-parameter edge control policy. Table~\ref{tab:hardware} summarizes latency and power across platforms, confirming 0.58~ms deterministic WCET on Jetson Orin NX.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Hardware Inference Profiling and Latency Across Compute Platforms}
 \label{tab:hardware}
 \centering
@@ -210,6 +223,9 @@ The author conducted this research independently in Kanpur, India, and acknowled
 
 \section*{Conflict of Interest}
 The author declares no conflict of interest regarding the publication of this manuscript.
+
+\section*{Funding \& Data Availability}
+This research received no external funding. All training logs, checkpoints, and 11-benchmark evaluation data are openly available on Zenodo (\url{https://doi.org/10.5281/zenodo.24621665}) \cite{dixit2026zenodo} and GitHub (\url{https://github.com/abhinavkumardixit-lgtm/A.L.C.O}).
 
 \begin{thebibliography}{10}
 \bibitem{li2020fourier} Z.~Li et al., ``Fourier neural operator for parametric partial differential equations,'' in \emph{ICLR}, 2021.
